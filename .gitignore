@@ -1,0 +1,6 @@
+employee_etl/.pytest_cahce
+employee_etl/.venv
+employee_etl/src/__pycache__
+employee_etl/tests/__pycache__
+
+
