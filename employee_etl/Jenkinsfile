@@ -4,6 +4,11 @@ pipeline{
         PROJECT_DIR = 'employee_etl'
     }
     stages{
+        stage("Pipeline Version Check"){
+            steps{
+                echo 'Running Jenkinsfile from Github SCM'
+            }
+        }
         stage('Verify Python'){
             steps{
                 sh 'python3 --version'
