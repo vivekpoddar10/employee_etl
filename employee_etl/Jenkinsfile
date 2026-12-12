@@ -4,6 +4,11 @@ pipeline{
         PROJECT_DIR = 'employee_etl'
     }
     stages{
+        stage('branch specific pipeline'){
+            steps{
+                echo 'check branch'
+            }
+        }
         stage("Pipeline Version Check"){
             steps{
                 echo 'Running Jenkinsfile from Github SCM'
