@@ -7,7 +7,7 @@ pipeline{
         stage('checkout'){
             steps{
                 git branch: 'main',
-                    url: 'https://github.com/vivekpoddar10/employee_etl.git'
+                    url: 'https://github.com/vivekpoddar10/jenkins_tutorial.git'
             }
         }
         stage('verify python'){
