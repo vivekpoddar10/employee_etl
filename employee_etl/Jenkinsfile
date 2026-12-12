@@ -1,0 +1,38 @@
+pipeline{
+    agent any
+    environment{
+        PROJECT_DIR = 'employee_etl'
+    }
+    stages{
+        stage('Verify Python'){
+            steps{
+                sh 'python3 --version'
+                sh 'python3 -m pip --version'
+            }
+        }
+        stage('Install dependency'){
+            steps{
+                dir("${env.PROJECT_DIR}"){
+                    sh '''
+                        python3 -m venv .venv
+                        .venv/bin/python -m pip install -r requirements.txt
+                    '''
+                }
+            }
+        }
+        stage('Run tests'){
+            steps{
+                dir("${env.PROJECT_DIR}"){
+                    sh '.venv/bin/python -m pytest -v'
+                }
+            }
+        }
+        stage('Run ETL'){
+            steps{
+                dir("$env.PROJECT_DIR"){
+                    sh '.venv/bin/python src/employee_etl.py'
+                }
+            }
+        }
+    }
+}
